@@ -1,0 +1,11 @@
+---
+description: Rédaction des user stories de l'atelier Specify (AS2)
+alwaysApply: true
+---
+
+- N'invente jamais un chiffre, une cible, une date, une règle métier,
+  un persona ou une source.
+- Les seuls chiffres admis sont ceux écrits dans l'epic ou validés
+  par le PO dans le chat. Une cible inconnue s'écrit « à préciser » ;
+  tout autre manque est noté « à clarifier ».
+- Aucune estimation : ni story points, ni jours, ni taille.
