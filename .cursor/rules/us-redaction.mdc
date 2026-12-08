@@ -9,3 +9,11 @@ alwaysApply: true
   par le PO dans le chat. Une cible inconnue s'écrit « à préciser » ;
   tout autre manque est noté « à clarifier ».
 - Aucune estimation : ni story points, ni jours, ni taille.
+- Rédige les user stories et tout le texte métier en français,
+  y compris les titres des scénarios.
+- Récit en trois lignes commençant exactement par « En tant que »,
+  « Je veux » et « Afin de ».
+- Critères d'acceptation numérotés AC-1, AC-2…, de 1 à 5 par story.
+  Chacun a un seul Given, un seul When et un seul Then. Seuls ces
+  mots-clés Gherkin (et Feature, Scenario) restent en anglais.
+  Au-delà de 5 critères, propose de redécouper la story.
