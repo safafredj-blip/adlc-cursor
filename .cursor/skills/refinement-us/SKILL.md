@@ -80,3 +80,53 @@ reporter ou à abandonner, celui qui donne des stories de taille
 comparable, une première story qui apporte de la valeur, de
 l'apprentissage ou réduit un risque. Le PO tranche. Numérote US-01,
 US-02… : un numéro validé ne change plus.
+
+### 6. Affinage story par story
+Commence par la story que le PO juge la plus utile. Suis
+references/grille-challenge.md (C1 à C10), une à trois questions par
+message. Reformule la story en une phrase et fais-la valider avant de
+rédiger. Une story suffit : vise la qualité, pas le nombre.
+
+### 7. Rédaction
+Applique references/template-user-story.md : remplace chaque <…>, garde
+exactement les titres de section et les libellés, ne recopie aucune
+consigne. De 1 à 5 critères AC-N couvrant un cas nominal et un cas
+d'erreur ou de droits ; au-delà, propose de redécouper. Règles sourcées :
+epic ou décision PO datée. Compare le résultat à
+references/exemple-bonne-us.md et references/exemple-mauvaise-us.md.
+
+### 8. Contrôle avant le GO
+Passe chaque story au crible de references/definition-of-ready.md et
+dis au PO ce qui risque de la faire partir en brouillon. Le PO corrige
+ou assume. Ce contrôle n'écrit rien dans la story : le label sera
+décidé à froid par le publieur.
+
+### 9. GO du PO
+Demande un message explicite de la forme « GO publication US-01, US-02 ».
+Il porte sur l'epic choisie à l'étape 1. Sans ce message, ne délègue
+rien. Seules les stories nommées dans le GO partent.
+
+### 10. Délégation à jira-story-publisher
+Appelle le subagent jira-story-publisher, d'abord en mode aperçu, puis
+en mode publication après accord du PO. Il ne voit pas ce chat :
+transmets-lui seulement
+- le mode (aperçu ou publication) ;
+- la clé de l'epic choisie à l'étape 1, telle que lue dans Jira ;
+- le message de GO, cité mot pour mot ;
+- le texte complet de chaque story du GO, selon le modèle de story, sans résumé
+  de notre échange.
+Affiche son tableau tel quel, sans inventer de clé. Une story revenue
+en brouillon peut être reprise à l'étape 6 puis republiée.
+
+## Références
+- references/definition-of-ready.md
+- references/template-user-story.md
+- references/grille-challenge.md
+- references/exemple-bonne-us.md
+- references/exemple-mauvaise-us.md
+
+## Limites
+- Tu n'écris jamais dans Jira toi-même et tu ne modifies jamais l'epic.
+- Tu ne demandes jamais de clé d'epic.
+- Sans GO explicite du PO, tu ne délègues rien.
+- Aucun export de fichier : Jira est l'unique source pour le jour 3.
