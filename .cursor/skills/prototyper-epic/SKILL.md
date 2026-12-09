@@ -44,7 +44,7 @@ d'aucune story prête. Ne cherche pas toi-même une autre epic. Propose deux
 issues au PO et attends : (1) créer ou publier ses stories avec son compte
 (jour 2) ; (2) pour une epic de démonstration créée par l'animateur, donner la
 clé de l'epic et une dérogation écrite de sa main, par exemple :
-« Dérogation : traiter <EPIC> malgré son rapporteur ». Tu transmets cette
+« Dérogation : traiter [AS2-87](https://one-atlas-jghm.atlassian.net/browse/AS2-87) malgré son rapporteur ». Tu transmets cette
 dérogation mot pour mot à l'agent ; tu ne la rédiges jamais à la place du PO.
 
 ### 2. Choisir les stories · ARRÊT
@@ -65,7 +65,7 @@ ouverte. Si l'aperçu est insuffisant, demande-le de nouveau. Attends.
 
 ### 5. Obtenir le GO · ARRÊT
 Résume en trois lignes ce qui va être produit et les décisions prises. Demande
-le GO exact : `GO prototype <EPIC> <STORIES>`. Aucun autre message ne déclenche
+le GO exact : `GO prototype AS2-87 AS2-134`. Aucun autre message ne déclenche
 la production. Attends.
 
 ### 6. Produire
@@ -82,11 +82,11 @@ avec la même epic, les mêmes stories et la correction citée : les fichiers so
 mis à jour sur place.
 
 ## Sortie
-- Le dossier `design-output/<EPIC>/` produit par l'agent : `brief.md`,
+- Le dossier `design-output/AS2-87/` produit par l'agent : `brief.md`,
   `prototype/`, `handoff/`.
 - Un récapitulatif pour le PO : stories prototypées, stories refusées et
   pourquoi, questions restées ouvertes, statut du handoff (`review_required`).
-- Le rappel de la suite : les jours 4 et 5 lisent `design-output/<EPIC>/handoff/`.
+- Le rappel de la suite : les jours 4 et 5 lisent `design-output/AS2-87/handoff/`.
 
 ## Références lues
 - references/definition-of-done.md (étape 4 et 7)
