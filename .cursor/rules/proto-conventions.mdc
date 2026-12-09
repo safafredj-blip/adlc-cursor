@@ -1,0 +1,13 @@
+---
+description: Conventions de prototypage du jour 3 : fidélité au produit existant, rien d'inventé, prototype autonome, aucune modification du produit.
+alwaysApply: true
+---
+
+- Écris en français ; garde en anglais les noms de fichiers, les identifiants et le code.
+- Réutilise le design et les fonctionnalités du produit existant (dossier `produit/`) : sa feuille de style, ses classes, ses composants. N'invente ni couleur, ni composant, ni bibliothèque.
+- Signale toujours ce qui est nouveau par rapport au produit, et ce que le produit ne sait pas faire (par exemple : aucun compte, aucun droit).
+- N'invente aucune règle, aucun droit, aucun texte d'erreur, aucun chiffre ni comportement absent de la story : écris-le comme « hypothèse » (HYP-NN) et ajoute une question ouverte (OQ-NN).
+- Un prototype s'ouvre par double-clic : une seule feuille de style liée avec `<link>`, aucun `@import`, des scripts classiques (ni module ES, ni `fetch`), aucune ressource en ligne (CDN, police ou image distante), aucune clé, aucune donnée réelle.
+- Utilise uniquement des données fictives, et prévois un bouton qui remet le prototype à zéro.
+- Ne modifie jamais `produit/` ni aucun code de production : écris uniquement dans `design-output/`.
+- N'écris dans Jira qu'après un GO explicite du product owner, et ne donne aucune estimation (points, jours, taille).
