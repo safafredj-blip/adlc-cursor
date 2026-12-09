@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "review_required",
+  "validation": {
+    "sponsor": "not_yet_validated",
+    "users": "not_yet_validated"
+  },
+  "generatedAt": "2026-12-09",
+  "source": {
+    "jiraSite": "https://one-atlas-jghm.atlassian.net",
+    "projectKey": "AS2",
+    "epic": {
+      "key": "AS2-87",
+      "summary": "Gestion des commentaires - Safa FREDJ",
+      "reporter": "Safa FREDJ",
+      "assignee": "Safa FREDJ",
+      "status": "En cours"
+    },
+    "jqlUsed": "project = AS2 AND parent = AS2-87 AND (assignee = currentUser() OR reporter = currentUser()) AND labels = prete",
+    "stories": [
+      {
+        "key": "AS2-134",
+        "summary": "[J4 - Safa FREDJ] Publier un commentaire sur une page",
+        "reporter": "Ismael TRAORE",
+        "assignee": "Safa FREDJ",
+        "status": "En cours",
+        "labels": ["Demo_Ismael", "ai-shift-j4", "prete"],
+        "scopeNote": "WORKSHOP-ONLY (variante pédagogique d'AS2-25 pour l'atelier Quality AI Shift 2026)",
+        "acceptanceCriteriaCount": 5
+      }
+    ],
+    "refusedStories": []
+  },
+  "governance": {
+    "poGo": "GO prototype AS2-87 AS2-134",
+    "derogation": null,
+    "poDecisions": [],
+    "pedagogicalDecisions": [
+      {
+        "id": "DEC-001",
+        "description": "Limite de 2 000 unités UTF-16 retenue pour la démonstration (fins de ligne normalisées en LF avant le comptage).",
+        "approver": "Ismaël TRAORE",
+        "scope": "WORKSHOP-ONLY",
+        "productReferenceNote": "Ne modifie pas les exigences produit de référence (AS2-25)."
+      }
+    ],
+    "referencesNotice": "Le dossier .cursor/skills/prototyper-epic/references/ est absent du dépôt ; les règles de .cursor/agents/epic-designer.md, .cursor/rules/proto-conventions.mdc et .cursor/rules/us-redaction.mdc ont été appliquées."
+  },
+  "deliverables": {
+    "brief": "design-output/AS2-87/brief.md",
+    "prototype": {
+      "entryPoint": "design-output/AS2-87/prototype/index.html",
+      "styles": "design-output/AS2-87/prototype/assets/styles.css",
+      "data": "design-output/AS2-87/prototype/assets/data.js",
+      "script": "design-output/AS2-87/prototype/assets/app.js"
+    },
+    "handoff": {
+      "manifest": "design-output/AS2-87/handoff/handoff-manifest.json",
+      "acceptanceCriteria": "design-output/AS2-87/handoff/ACCEPTANCE_CRITERIA.md",
+      "traceability": "design-output/AS2-87/handoff/TRACEABILITY.md",
+      "implementationBrief": "design-output/AS2-87/handoff/IMPLEMENTATION_BRIEF.md",
+      "promptForDevAgent": "design-output/AS2-87/handoff/PROMPT_FOR_DEV_AGENT.md"
+    }
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "story": "AS2-134",
+      "ac": "AC-1",
+      "summary": "Publication nominale d'un commentaire sur une page sans rechargement ni modification du texte de la page, affichant texte, nom « Hugo » et horodatage local jj/MM/aaaa HH:mm:ss (< 1 min)."
+    },
+    {
+      "id": "REQ-002",
+      "story": "AS2-134",
+      "ac": "AC-2",
+      "summary": "Refus d'un commentaire vide ou constitué uniquement d'espaces, tabulations ou sauts de ligne, avec le message exact « Les commentaires vides ne sont pas autorisés » près du champ."
+    },
+    {
+      "id": "REQ-003",
+      "story": "AS2-134",
+      "ac": "AC-3",
+      "summary": "Publication et affichage intégral sans troncature d'un commentaire comptant exactement 2 000 unités UTF-16 après normalisation des fins de ligne en LF."
+    },
+    {
+      "id": "REQ-004",
+      "story": "AS2-134",
+      "ac": "AC-4",
+      "summary": "Blocage d'un commentaire comptant 2 001 unités UTF-16 (normalisé LF), message exact « Commentaire : 2000 caractères maximum. » près du champ et conservation du texte saisi."
+    },
+    {
+      "id": "REQ-005",
+      "story": "AS2-134",
+      "ac": "AC-5",
+      "summary": "Gestion de l'erreur du service d'enregistrement : message exact « le service d'enregistrement des commentaires est indisponible » près du champ, conservation du texte saisi, aucun commentaire affiché y compris après rechargement."
+    }
+  ],
+  "states": [
+    { "id": "empty", "label": "Vide (0 commentaire)", "justifiedByStory": true, "refs": ["REQ-001", "HYP-05"] },
+    { "id": "nominal", "label": "Nominal (commentaire publié)", "justifiedByStory": true, "refs": ["REQ-001", "HYP-03", "HYP-05"] },
+    { "id": "error_empty", "label": "Erreur — commentaire vide", "justifiedByStory": true, "refs": ["REQ-002"] },
+    { "id": "limit_2000", "label": "Limite exacte — 2 000 unités UTF-16", "justifiedByStory": true, "refs": ["REQ-003", "HYP-04"] },
+    { "id": "error_overflow", "label": "Erreur — dépassement 2 001 unités UTF-16", "justifiedByStory": true, "refs": ["REQ-004", "HYP-04"] },
+    { "id": "error_service", "label": "Erreur — service indisponible", "justifiedByStory": true, "refs": ["REQ-005"] },
+    { "id": "trashed_readonly", "label": "Page en corbeille (lecture seule)", "justifiedByStory": false, "refs": ["HYP-07", "OQ-10"] },
+    { "id": "insufficient_rights", "label": "Droits insuffisants (exploratoire)", "justifiedByStory": false, "refs": ["OQ-02"] },
+    { "id": "loading", "label": "Chargement (non représenté)", "justifiedByStory": false, "represented": false, "refs": ["HYP-06", "OQ-09"] }
+  ],
+  "actions": [
+    { "id": "ACT-001", "element": "button.comments-toggle-btn", "label": "Commentaires (topbar)", "refs": ["HYP-02", "OQ-05"] },
+    { "id": "ACT-002", "element": "button.icon-btn", "label": "Fermer le panneau des commentaires", "refs": ["HYP-02"] },
+    { "id": "ACT-003", "element": "button.comments-submit-btn", "label": "Publier", "refs": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005"] },
+    { "id": "ACT-004", "element": "textarea#comment-input", "label": "Champ de saisie du commentaire", "refs": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005", "HYP-04"] },
+    { "id": "ACT-005", "element": "button.mobile-only", "label": "Afficher les pages (mobile)", "refs": ["produit"] },
+    { "id": "ACT-006", "element": "button.nav-item", "label": "Recherche (barre latérale)", "refs": ["produit"] },
+    { "id": "ACT-007", "element": "button.nav-item", "label": "Corbeille (barre latérale)", "refs": ["produit", "HYP-07"] },
+    { "id": "ACT-008", "element": "a/button[data-page-id]", "label": "Sélectionner une page", "refs": ["produit"] },
+    { "id": "ACT-009", "element": "button.tree-toggle", "label": "Déplier / replier une page parente", "refs": ["produit"] },
+    { "id": "ACT-010", "element": "button.scenario-btn", "label": "[Simulation] AC-1 · Pré-remplir nominal", "refs": ["REQ-001"] },
+    { "id": "ACT-011", "element": "button.scenario-btn", "label": "[Simulation] AC-2 · Pré-remplir vide", "refs": ["REQ-002"] },
+    { "id": "ACT-012", "element": "button.scenario-btn", "label": "[Simulation] AC-3 · Pré-remplir 2 000 UTF-16", "refs": ["REQ-003"] },
+    { "id": "ACT-013", "element": "button.scenario-btn", "label": "[Simulation] AC-4 · Pré-remplir 2 001 UTF-16", "refs": ["REQ-004"] },
+    { "id": "ACT-014", "element": "button.scenario-btn", "label": "[Simulation] AC-5 · Simuler service indisponible", "refs": ["REQ-005"] },
+    { "id": "ACT-015", "element": "button.scenario-btn", "label": "[Simulation] Recharger la page", "refs": ["REQ-005"] },
+    { "id": "ACT-016", "element": "button.scenario-btn", "label": "[Simulation] Page en corbeille (HYP-07)", "refs": ["HYP-07", "OQ-10"] },
+    { "id": "ACT-017", "element": "button.scenario-btn", "label": "[Simulation] Droits insuffisants (OQ-02)", "refs": ["OQ-02"] },
+    { "id": "ACT-018", "element": "button.reset-btn", "label": "Réinitialiser", "refs": ["prototype"] },
+    { "id": "ACT-019", "element": "button.scenario-btn", "label": "Afficher / Masquer les scénarios", "refs": ["prototype"] },
+    { "id": "ACT-020", "element": "button.banner-btn", "label": "Restaurer la page", "refs": ["produit", "HYP-07"] },
+    { "id": "ACT-021", "element": "input.search-input", "label": "Rechercher une page", "refs": ["produit"] },
+    { "id": "ACT-022", "element": "button/backdrop", "label": "Fermer la modale", "refs": ["produit"] }
+  ],
+  "hypotheses": [
+    { "id": "HYP-01", "validated": false, "summary": "Session simulée en tant que « Hugo » avec droit d'édition.", "openQuestions": ["OQ-01", "OQ-02"] },
+    { "id": "HYP-02", "validated": false, "summary": "Panneau latéral à droite, ouvert/fermé via la topbar (ouvert par défaut).", "openQuestions": ["OQ-05"] },
+    { "id": "HYP-03", "validated": false, "summary": "Vider le champ après publication réussie ; conserver la saisie en cas d'erreur.", "openQuestions": ["OQ-06"] },
+    { "id": "HYP-04", "validated": false, "summary": "Pas d'attribut maxlength sur le champ afin de rendre AC-4 testable ; compteur informatif N / 2 000.", "openQuestions": ["OQ-07"] },
+    { "id": "HYP-05", "validated": false, "summary": "Texte brut échappé avec white-space: pre-wrap, ordre chronologique croissant, état vide « Aucun commentaire pour l'instant. ».", "openQuestions": ["OQ-08"] },
+    { "id": "HYP-06", "validated": false, "summary": "Pas d'état de chargement représenté.", "openQuestions": ["OQ-09"] },
+    { "id": "HYP-07", "validated": false, "summary": "Corbeille : reprise du comportement readOnly du produit (bandeau .trash-banner et désactivation de la saisie).", "openQuestions": ["OQ-10"] }
+  ],
+  "openQuestions": [
+    { "id": "OQ-01", "status": "open", "blockingForImplementation": true, "topic": "Identité utilisateur et authentification absentes de produit/" },
+    { "id": "OQ-02", "status": "open", "blockingForImplementation": true, "topic": "Modèle de partage, droit d'édition vs lecture seule (AS2-45) et état droits insuffisants" },
+    { "id": "OQ-03", "status": "open", "blockingForImplementation": true, "topic": "Persistance SQL (table comments), routes API et horloge de référence" },
+    { "id": "OQ-04", "status": "open", "blockingForImplementation": true, "topic": "Portée WORKSHOP-ONLY d'AS2-134 / DEC-001 (2 000 UTF-16) vs référence produit AS2-25" },
+    { "id": "OQ-05", "status": "open", "blockingForImplementation": false, "topic": "Emplacement du panneau latéral, état initial et comportement mobile" },
+    { "id": "OQ-06", "status": "open", "blockingForImplementation": false, "topic": "Comportement du champ après succès et après refus AC-2, raccourci clavier" },
+    { "id": "OQ-07", "status": "open", "blockingForImplementation": false, "topic": "Absence de maxlength et affichage d'un compteur de caractères" },
+    { "id": "OQ-08", "status": "open", "blockingForImplementation": false, "topic": "Rendu pre-wrap, ordre chronologique, conservation des espaces périphériques et texte d'état vide" },
+    { "id": "OQ-09", "status": "open", "blockingForImplementation": false, "topic": "État de chargement asynchrone et protection anti-double-clic" },
+    { "id": "OQ-10", "status": "open", "blockingForImplementation": false, "topic": "Commentaires d'une page en corbeille et suppression définitive (ON DELETE CASCADE)" }
+  ],
+  "productGaps": [
+    "Aucun compte utilisateur ni session dans produit/",
+    "Aucun partage de page ni gestion de droits (édition / lecture) dans produit/",
+    "Aucune table SQL comments, aucune route /api/pages/:id/comments ni validation de commentaires dans produit/"
+  ],
+  "definitionOfDone": {
+    "note": "Le fichier .cursor/skills/prototyper-epic/references/definition-of-done.md est absent du dépôt ; évaluation réalisée selon les 8 critères de .cursor/agents/epic-designer.md et .cursor/rules/proto-conventions.mdc.",
+    "checks": [
+      { "id": "DoD-1", "label": "Traçabilité Jira → REQ → Prototype → Handoff", "status": "satisfait" },
+      { "id": "DoD-2", "label": "Fidélité au produit existant et carte de réutilisation", "status": "satisfait" },
+      { "id": "DoD-3", "label": "Zéro invention (HYP non validées, OQ ouvertes)", "status": "satisfait" },
+      { "id": "DoD-4", "label": "Prototype double-clic sans @import, http ni type=module", "status": "satisfait" },
+      { "id": "DoD-5", "label": "Couverture interactive data-act et panneau Scénarios [Simulation]", "status": "satisfait" },
+      { "id": "DoD-6", "label": "Sécurité d'affichage (échappement texte, données fictives)", "status": "satisfait" },
+      { "id": "DoD-7", "label": "Handoff complet, manifeste JSON valide en statut review_required", "status": "satisfait" },
+      { "id": "DoD-8", "label": "Validation PO / sponsor / utilisateurs et levée des OQ bloquantes (OQ-01..OQ-04)", "status": "a_completer" }
+    ]
+  }
+}
