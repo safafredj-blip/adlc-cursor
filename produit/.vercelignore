@@ -1,0 +1,7 @@
+node_modules
+data
+dist
+public/js
+tests
+.env
+docs
